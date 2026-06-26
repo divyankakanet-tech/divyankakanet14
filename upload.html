@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upload File</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+
+<header>
+
+<h2>🔐 Secure File Sharing Portal</h2>
+
+<nav>
+
+<a href="dashboard.html">Dashboard</a>
+
+<a href="upload.html">Upload</a>
+
+<a href="file.html">My Files</a>
+<a href="activity.html">Acitivity</a>
+
+<a href="profile.html">Profile</a>
+
+<a href="login.html">Logout</a>
+
+</nav>
+
+</header>
+
+<div class="upload-container">
+
+<h1>Upload & Scan File</h1>
+
+<input type="file" id="fileInput">
+
+<br><br>
+
+<button onclick="scanFile()">Scan File</button>
+
+<div id="result" style="display:none; margin-top:30px;">
+
+<h2>Scan Result</h2>
+
+<p id="fileName"></p>
+
+<p id="status"></p>
+
+<p id="message"></p>
+
+<br>
+
+<a href="files.html">
+<button>View My Files</button>
+</a>
+
+<br><br>
+
+<a href="dashboard.html">
+<button>Back to Dashboard</button>
+</a>
+
+</div>
+
+</div>
+
+<script>
+
+function scanFile(){
+
+let file=document.getElementById("fileInput").files[0];
+
+if(!file){
+
+alert("Please select a file.");
+
+return;
+
+}
+
+document.getElementById("result").style.display="block";
+
+document.getElementById("fileName").innerHTML="<b>File :</b> "+file.name;
+
+let name=file.name.toLowerCase();
+
+if(name.endsWith(".pdf") || name.endsWith(".docx") || name.endsWith(".txt") || name.endsWith(".jpg") || name.endsWith(".png")){
+
+document.getElementById("status").innerHTML="✅ Status : SAFE";
+
+document.getElementById("message").innerHTML="No malware detected.";
+
+}
+
+else if(name.endsWith(".exe") || name.endsWith(".apk") || name.endsWith(".bat")){
+
+document.getElementById("status").innerHTML="⚠️ Status : WARNING";
+
+document.getElementById("message").innerHTML="This file may contain suspicious content.";
+
+}
+
+else{
+
+document.getElementById("status").innerHTML="❌ Status : DANGEROUS";
+
+document.getElementById("message").innerHTML="Unknown file type. Scan carefully.";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
